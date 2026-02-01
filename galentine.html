@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Galentine 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ffb6c1, #ffd1dc);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 22px;
+  width: 360px;
+  text-align: center;
+  box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+  animation: pop 0.8s ease;
+}
+
+h1, h2 {
+  color: #ff4d6d;
+}
+
+.option {
+  background: #ffe5ec;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 18px;
+  cursor: pointer;
+}
+
+.option:hover {
+  background: #ffb3c6;
+}
+
+button {
+  padding: 12px 26px;
+  border: none;
+  border-radius: 25px;
+  background: #ff4d6d;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 8px;
+}
+
+/* 🧸 Teddy */
+.teddy {
+  font-size: 90px;
+  transition: transform 0.4s ease;
+}
+
+.teddy.happy {
+  transform: scale(1.3);
+}
+
+.teddy.cry {
+  animation: cry 0.4s infinite;
+}
+
+@keyframes cry {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  75% { transform: translateX(-4px); }
+  100% { transform: translateX(0); }
+}
+
+/* 💧 Tears */
+.tear {
+  position: absolute;
+  font-size: 18px;
+  animation: drop 1.2s linear forwards;
+}
+
+@keyframes drop {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(120px); opacity: 0; }
+}
+
+/* YES button grow */
+.yes-grow {
+  animation: grow 2s infinite;
+}
+
+@keyframes grow {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.5); }
+}
+
+/* 🎉 Stickers */
+.sticker {
+  position: absolute;
+  font-size: 40px;
+  animation: float 4s linear forwards;
+}
+
+@keyframes float {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-800px); opacity: 0; }
+}
+
+/* 💗 Pink Box */
+.pink-box {
+  background: #ff4d6d;
+  color: white;
+  padding: 15px;
+  border-radius: 18px;
+  margin: 15px 0;
+  font-size: 18px;
+}
+
+/* ✉️ Envelope */
+.envelope {
+  background: white;
+  border: 2px solid #ff4d6d;
+  border-radius: 15px;
+  padding: 20px;
+  margin-top: 15px;
+  animation: open 1.2s ease;
+  font-size: 14px;
+}
+
+@keyframes open {
+  from { transform: scaleY(0); opacity: 0; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+
+@keyframes pop {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="content">
+  <h1>Hey Sanya 💕</h1>
+  <p>Let’s see how well you know us 😌</p>
+  <button onclick="startQuiz()">Start Quiz 💖</button>
+</div>
+
+<script>
+let score = 0;
+let q = 0;
+
+const questions = [
+{
+  q: "1️⃣ When do we plan to get married?",
+  options: [
+    "After our 3rd heartbreak",
+    "Once we become rich & unbothered",
+    "After 28",
+    "When we find our 'JORU KA GULAM'"
+  ],
+  correct: 3
+},
+{
+  q: "2️⃣ Where are we planning to go on vacation? 🌴✈️",
+  options: [
+    "Goa (for the 47th time)",
+    "Maldives (Pinterest only)",
+    "Europe",
+    "Bali"
+  ],
+  correct: 3
+},
+{
+  q: "3️⃣ What food do we love the MOST? 🌶️🥟",
+  options: [
+    "Pani Puri",
+    "Milkyssssss",
+    "Laphing",
+    "Snaclite"
+  ],
+  correct: 2
+},
+{
+  q: "4️⃣ Favourite sleeping position? 🛌😌",
+  options: [
+    "Back to back but connected",
+    "Face covered",
+    "Starfish mode",
+    "Your leg in my blanket 😌"
+  ],
+  correct: 3
+},
+{
+  q: "5️⃣ What is VERY similar in our life? 👀💀",
+  options: [
+    "Straight hair",
+    "Dating life",
+    "Fashion sense",
+    "Taste in men"
+  ],
+  correct: 1
+}
+];
+
+function startQuiz() {
+  loadQuestion();
+}
+
+function loadQuestion() {
+  let html = `<h2>${questions[q].q}</h2>`;
+  questions[q].options.forEach((opt, i) => {
+    html += `<div class="option" onclick="checkAnswer(${i})">${opt}</div>`;
+  });
+  document.getElementById("content").innerHTML = html;
+}
+
+function checkAnswer(selected) {
+  if (selected === questions[q].correct) {
+    score++;
+    hearts();
+  }
+  q++;
+  if (q < questions.length) {
+    setTimeout(loadQuestion, 700);
+  } else {
+    setTimeout(showScore, 800);
+  }
+}
+
+function hearts() {
+  for (let i = 0; i < 5; i++) {
+    const h = document.createElement("div");
+    h.className = "sticker";
+    h.innerHTML = "💖";
+    h.style.left = Math.random() * window.innerWidth + "px";
+    h.style.top = "100%";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 3000);
+  }
+}
+
+function showScore() {
+  document.getElementById("content").innerHTML = `
+    <h1>Score 💖</h1>
+    <p>${score} / ${questions.length}</p>
+    <button onclick="galentineAsk()">Continue 💕</button>
+  `;
+}
+
+function galentineAsk() {
+  document.getElementById("content").innerHTML = `
+    <div class="teddy" id="teddy">🧸</div>
+    <div class="pink-box">Will you be my Galentine, Sanya? 💖</div>
+    <button class="yes-grow" onmouseover="teddyHappy()" onclick="celebrate()">YES 💕</button>
+    <button onclick="teddyCry()">No 😶</button>
+  `;
+}
+
+function teddyHappy() {
+  document.getElementById("teddy").className = "teddy happy";
+}
+
+function teddyCry() {
+  const teddy = document.getElementById("teddy");
+  teddy.className = "teddy cry";
+
+  for (let i = 0; i < 6; i++) {
+    const tear = document.createElement("div");
+    tear.className = "tear";
+    tear.innerHTML = "💧";
+    tear.style.left = (window.innerWidth / 2 + Math.random() * 40 - 20) + "px";
+    tear.style.top = "250px";
+    document.body.appendChild(tear);
+    setTimeout(() => tear.remove(), 1200);
+  }
+}
+
+function celebrate() {
+  document.getElementById("content").innerHTML = `
+    <h1>YAYYY 🎉💖</h1>
+    <button onclick="special()">Next 💌</button>
+  `;
+  setInterval(stickers, 300);
+}
+
+function stickers() {
+  const emojis = ["🎉","✨","🧸","💖","🌸","🥹"];
+  const s = document.createElement("div");
+  s.className = "sticker";
+  s.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+  s.style.left = Math.random() * window.innerWidth + "px";
+  s.style.top = "100%";
+  document.body.appendChild(s);
+  setTimeout(() => s.remove(), 4000);
+}
+
+function special() {
+  document.getElementById("content").innerHTML = `
+    <h1>SOMETHING SPECIAL FOR YOU 💝</h1>
+    <div class="envelope">
+      Dear Sanya 💕<br><br>
+      From endless laughter to shared silence,  
+      you’re my constant in this chaotic world.  
+      You’re not just my best friend,  
+      you’re my comfort, my home, my forever Galentine 🧸💖  
+      <br><br>
+      Love always,<br>
+      <b>Trisha 🤍</b>
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>
